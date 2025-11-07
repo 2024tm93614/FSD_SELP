@@ -83,6 +83,10 @@ public class BorrowRequestController {
     public BorrowRequest create(@RequestBody BorrowRequest req) {
         Equipment eq = equipmentRepo.findById(req.getEquipmentId()).orElseThrow();
 
+if (req.getEmail() == null || req.getEmail().isEmpty()) {
+        req.setEmail(req.getStudentName().toLowerCase() + "@gmail.com");
+    }
+
         if (eq.getAvailable() > 0) {
             eq.setAvailable(eq.getAvailable() - 1);
             equipmentRepo.save(eq);
@@ -95,20 +99,29 @@ public class BorrowRequestController {
     }
 
     // ✅ Generic status update (RETURNED / APPROVED / REJECTED)
-    @PutMapping("/{id}/status")
-    public BorrowRequest updateStatus(@PathVariable Long id, @RequestParam String status) {
-        BorrowRequest req = borrowRepo.findById(id).orElseThrow();
-        req.setStatus(status);
+   @PutMapping("/{id}/status")
+public BorrowRequest updateStatus(@PathVariable Long id, @RequestParam String status) {
+    BorrowRequest req = borrowRepo.findById(id).orElseThrow();
+    req.setStatus(status.toUpperCase());
+    BorrowRequest saved = borrowRepo.save(req);
 
-        // If item returned → increment available quantity
-        if (status.equalsIgnoreCase("RETURNED")) {
-            Equipment eq = equipmentRepo.findById(req.getEquipmentId()).orElseThrow();
-            eq.setAvailable(eq.getAvailable() + 1);
-            equipmentRepo.save(eq);
-        }
-
-        return borrowRepo.save(req);
+    // 📨 Mock email log
+    if ("APPROVED".equalsIgnoreCase(status)) {
+        System.out.println("EMAIL MOCK: To: " + req.getStudentName() +
+                " <" + req.getEmail() + "> | Subject: Request Approved | Body: Your request for " +
+                req.getEquipmentName() + " has been approved.");
+    } else if ("REJECTED".equalsIgnoreCase(status)) {
+        System.out.println("EMAIL MOCK: To: " + req.getStudentName() +
+                " <" + req.getEmail() + "> | Subject: Request Rejected | Body: Your request for " +
+                req.getEquipmentName() + " has been rejected.");
+    } else if ("RETURNED".equalsIgnoreCase(status)) {
+        System.out.println("EMAIL MOCK: To: " + req.getStudentName() +
+                " <" + req.getEmail() + "> | Subject: Equipment Returned | Body: Thank you for returning " +
+                req.getEquipmentName() + ".");
     }
+
+    return saved;
+}
 
     // ✅ Approve shortcut endpoint
     @PostMapping("/{id}/approve")
@@ -118,6 +131,7 @@ public class BorrowRequestController {
         return borrowRepo.save(req);
     }
 
+
     // ✅ Reject shortcut endpoint
     @PostMapping("/{id}/reject")
     public BorrowRequest reject(@PathVariable Long id) {
@@ -125,4 +139,6 @@ public class BorrowRequestController {
         req.setStatus("REJECTED");
         return borrowRepo.save(req);
     }
+
+    
 }

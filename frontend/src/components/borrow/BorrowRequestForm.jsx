@@ -3,6 +3,8 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import "../../styles/Borrow.css";
+import { toast } from "react-toastify";
+
 
 function BorrowRequestForm() {
   const navigate = useNavigate();
@@ -35,9 +37,11 @@ function BorrowRequestForm() {
         ...form,
         studentName: studentName,
       });
+      toast.success("Borrow request submitted successfully!✓");
       setMessage("✅ Borrow request submitted successfully!");
     } catch (err) {
       console.error("Error submitting request:", err);
+       toast.error("Failed to submit request");
       setMessage("❌ Failed to submit request. Please try again.");
     }
   };
