@@ -1,9 +1,14 @@
+/* ============================
+   Equipment Dashboard Styles
+   Manual Phase 1 Version
+   ============================ */
 
 .dashboard {
   padding: 2rem;
   font-family: "Poppins", sans-serif;
   background: #f7f9fc;
   min-height: 100vh;
+  color: #111; /* ensure visible text */
 }
 
 .dashboard h2 {
@@ -12,7 +17,7 @@
   margin-bottom: 1.5rem;
 }
 
-
+/* ---------- Buttons ---------- */
 button {
   font-family: "Poppins", sans-serif;
   padding: 0.6rem 1.2rem;
@@ -21,6 +26,7 @@ button {
   cursor: pointer;
   font-size: 0.95rem;
   transition: all 0.2s ease;
+  font-weight: 500;
 }
 
 .add-btn {
@@ -56,13 +62,14 @@ button {
   background-color: #b71c1c;
 }
 
-
+/* ---------- Table ---------- */
 .equipment-table {
   width: 100%;
   border-collapse: collapse;
   margin-top: 1.5rem;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
   background: white;
+  color: #111;
 }
 
 .equipment-table th,
@@ -86,15 +93,16 @@ button {
   background-color: #e3f2fd;
 }
 
-
+/* ---------- Form Popup ---------- */
 .form-popup {
   background: #ffffff;
   padding: 1.5rem 2rem;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   margin: 2rem auto;
   width: 400px;
   animation: fadeIn 0.3s ease-in-out;
+  color: #111;
 }
 
 .form-popup h3 {
@@ -115,6 +123,8 @@ button {
   border: 1px solid #ccc;
   border-radius: 8px;
   font-size: 0.95rem;
+  color: #111;
+  background-color: #fff;
 }
 
 .form-popup button[type="submit"] {
@@ -133,33 +143,7 @@ button {
   background-color: #90a4ae;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(-20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@media (max-width: 480px) {
-  .form-popup {
-    width: 90%;
-  }
-  .equipment-table {
-    font-size: 0.8rem;
-  }
-}
-
-
-.form-popup form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
+/* ---------- Form Fields ---------- */
 .form-group {
   display: flex;
   flex-direction: column;
@@ -170,14 +154,6 @@ button {
   font-weight: 500;
   margin-bottom: 0.3rem;
   color: #1565c0;
-}
-
-.form-group input,
-.form-group select {
-  padding: 0.6rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 0.95rem;
 }
 
 .form-actions {
@@ -195,6 +171,7 @@ button {
   background-color: #90a4ae !important;
 }
 
+/* ---------- Filter Bar ---------- */
 .filter-bar {
   display: flex;
   justify-content: center;
@@ -210,6 +187,8 @@ button {
   border: 1px solid #ccc;
   width: 250px;
   font-size: 0.95rem;
+  color: #111;
+  background: white;
 }
 
 .filter-bar select {
@@ -218,4 +197,60 @@ button {
   border: 1px solid #ccc;
   font-size: 0.95rem;
   background: white;
+  color: #111;
+}
+
+/* ---------- Animation ---------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 480px) {
+  .form-popup {
+    width: 90%;
+  }
+  .equipment-table {
+    font-size: 0.8rem;
+  }
+}
+
+/* ---------- Visibility & Dark Mode Fix ---------- */
+body,
+.dashboard,
+.auth-card,
+.form-popup,
+.equipment-table {
+  color: #111 !important;
+  background-color: #ffffff !important;
+}
+
+input, select, textarea {
+  color: #111 !important;
+  background-color: #fff !important;
+  border: 1px solid #999 !important;
+}
+
+.equipment-table td,
+.equipment-table th {
+  color: #111 !important;
+}
+
+::placeholder {
+  color: #555 !important;
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #f0f0f0 !important;
+    color: #111 !important;
+  }
 }

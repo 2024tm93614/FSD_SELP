@@ -6,13 +6,14 @@ import BorrowRequestForm from "./components/borrow/BorrowRequestForm";
 import BorrowRequestList from "./components/borrow/BorrowRequestList";
 import StudentDashboard from "./components/dashboard/StudentDashboard";
 import Navbar from "./components/layout/Navbar";
+import ToastProvider from "./components/common/ToastProvider";
+import ProtectedRoute from "./components/common/ProtectedRoute";
 import "./styles/Navbar.css";
 
 function App() {
   return (
     <Router>
       <Navbar />
-      {/* ✅ Center all page content */}
       <main className="main-wrapper">
         <div className="content-box">
           <Routes>
@@ -21,10 +22,13 @@ function App() {
             <Route path="/admin" element={<EquipmentList />} />
             <Route path="/borrow" element={<BorrowRequestForm />} />
             <Route path="/requests" element={<BorrowRequestList />} />
-            <Route path="/dashboard" element={<StudentDashboard />} /> 
+            <Route path="/dashboard" element={<StudentDashboard />} />
           </Routes>
         </div>
       </main>
+
+    
+      <ToastProvider />
     </Router>
   );
 }

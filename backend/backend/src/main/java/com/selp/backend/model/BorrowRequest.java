@@ -14,6 +14,7 @@ public class BorrowRequest {
     private String studentName;
     private String equipmentName;
     private Long equipmentId;
+    private String email; 
     private String status;      // PENDING, APPROVED, REJECTED, RETURNED
     private LocalDateTime requestDate = LocalDateTime.now();
 }

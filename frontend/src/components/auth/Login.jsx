@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
 import "../../styles/Auth.css"; 
+import { toast } from "react-toastify";
 
 function Login() {
   const navigate = useNavigate();
@@ -28,14 +29,16 @@ function Login() {
       localStorage.setItem("role", res.data.role);
       localStorage.setItem("name", res.data.name);
 
-      alert(`Welcome ${res.data.name}! Logged in as ${res.data.role}`);
+      //alert(`Welcome ${res.data.name}! Logged in as ${res.data.role}`);
+      toast.success(`Welcome ${res.data.name}! Logged in as ${res.data.role}`);
 
       if (res.data.role === "STUDENT") navigate("/dashboard");
       else if (res.data.role === "ADMIN") navigate("/admin");
       else navigate("/login");
     } catch (err) {
       console.error("Login error:", err);
-      setError("Invalid email or password. Please try again.");
+      //setError("Invalid email or password. Please try again.");
+      toast.error("Invalid email or password. Please try again.");
     }
   };
 

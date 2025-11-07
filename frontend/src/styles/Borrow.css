@@ -1,3 +1,5 @@
+
+
 .borrow-container {
   display: flex;
   justify-content: center;
@@ -55,4 +57,9 @@ select {
   border-radius: 6px;
   border: 1px solid #ccc;
   background-color: #fff;
+}
+
+body {
+  background-color: white;
+  color: black;
 }
